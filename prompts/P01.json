@@ -1,0 +1,35 @@
+{
+  "prompt_id": "P01",
+  "date": "2026-12-29",
+  "member": "Bora Güven (R3)",
+  "tool": "Google Gemini",
+  "role": "Backend developer experienced with .NET 10, ASP.NET Core minimal APIs, PostgreSQL (Npgsql), and multi-stage Dockerfiles",
+  "goal": "Build the C# minimal API, PostgreSQL data-access queries, multi-stage Dockerfile, and endpoint test script for project-group02",
+  "context": {
+    "os": "Ubuntu Server 24.04 LTS, VirtualBox, bridged network (developed locally in VS Code on Windows)",
+    "existing_files": ["README.md"],
+    "user": "runs inside Docker container on port 8080"
+  },
+  "constraints": [
+    "target .NET 10 using mcr.microsoft.com/dotnet/sdk:10.0 and mcr.microsoft.com/dotnet/aspnet:10.0",
+    "read database connection string from ConnectionStrings__Main environment variable with no hard-coded credentials",
+    "use parameterised SQL queries (WHERE id = @id) to prevent SQL injection",
+    "handle database startup timing with connection retry logic",
+    "expose GET /health, GET /api/books, GET /api/authors, GET /api/books/{id}, and GET /api/report",
+    "match the authors and books library catalogue schema for init.sql and compose.yaml"
+  ],
+  "tools": ["vscode", "dotnet", "docker", "curl", "bash", "git"],
+  "steps": [
+    {"step": 1, "type": "plan",   "task": "Define the project layout, endpoints, and SQL queries for the authors and books tables"},
+    {"step": 2, "type": "act",    "task": "Create app/Group02Api.csproj, app/Program.cs, app/Dockerfile, app/.dockerignore, and scripts/test.sh"},
+    {"step": 3, "type": "verify", "task": "Run dotnet build ./app locally and test all endpoints against the PostgreSQL container on the Ubuntu VM"},
+    {"step": 4, "type": "fix",    "task": "Fix any repository layout, line ending, build, or database connection issues"}
+  ],
+  "stop_criterion": "dotnet build ./app succeeds, Docker image builds cleanly, and scripts/test.sh passes all endpoints on port 8080 in the Ubuntu VM",
+  "output_format": "Complete C#/.csproj/Dockerfile/Bash source files with short explanatory comments",
+  "result": {
+    "used": true,
+    "changes_made": "Created app/Group02Api.csproj, app/Program.cs, app/Dockerfile, app/.dockerignore, scripts/test.sh, and root .gitignore; moved scripts/ out of app/ to repository root; verified compilation with dotnet build ./app (net10.0 succeeded).",
+    "related_file": "app/Group02Api.csproj, app/Program.cs, app/Dockerfile, scripts/test.sh"
+  }
+}
